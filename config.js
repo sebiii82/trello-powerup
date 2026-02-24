@@ -11,7 +11,7 @@
  * ═══════════════════════════════════════════════════════════
  */
 
-var TRELLO_POWERUP_API_KEY = '2e9d3bddfa9725a796ad179b78963de5';
+var TRELLO_POWERUP_API_KEY = '64f6828d1745b79ff4605bac91f8f50d';
 
 /** Maximale ZIP-Größe pro Paket in MB (Standard: 800) */
 var BATCH_MAX_MB = 800;
