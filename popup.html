@@ -1,41 +1,39 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <title>Bild-Downloader</title>
-
-  <script src="./config.js"></script>
-  <script src="https://p.trellocdn.com/power-up.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f5f7; color: #172b4d; font-size: 14px; }
-    .wrap { padding: 16px; }
-    .card { background: #fff; border: 1px solid #dfe1e6; border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; }
-    .card-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f4f5f7; }
-    .card-row:last-child { border-bottom: none; }
-    .card-label { color: #5e6c84; font-size: 13px; }
-    .card-value { font-weight: 700; font-size: 13px; }
-    .btn { display: block; width: 100%; padding: 10px; border: none; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 8px; transition: background 0.15s; }
-    .btn-primary { background: #0052cc; color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: #0065ff; }
-    .btn-primary:disabled { background: #a5adba; cursor: not-allowed; }
-    .progress-wrap { margin-top: 14px; display: none; }
-    .progress-head { display: flex; justify-content: space-between; font-size: 12px; color: #5e6c84; margin-bottom: 5px; }
-    .bar-track { width: 100%; height: 8px; background: #ebecf0; border-radius: 4px; overflow: hidden; }
-    .bar-fill { height: 100%; background: #0052cc; width: 0%; transition: width 0.25s ease; }
-    .status-line { font-size: 12px; color: #5e6c84; text-align: center; margin-top: 6px; }
-    .batch-line { font-size: 11px; color: #8993a4; text-align: center; margin-top: 3px; }
-    .loading-wrap { text-align: center; padding: 28px 0; color: #5e6c84; }
-    .spinner { display: inline-block; width: 22px; height: 22px; border: 3px solid #ebecf0; border-top-color: #0052cc; border-radius: 50%; animation: spin 0.75s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-text { margin-top: 8px; font-size: 13px; }
-    .err-box { background: #ffebe6; border: 1px solid #ff7452; border-radius: 4px; color: #de350b; font-size: 13px; padding: 10px 12px; margin-top: 10px; display: none; }
-    .hint { font-size: 12px; color: #5e6c84; line-height: 1.5; margin-bottom: 12px; }
-    .done-msg { text-align: center; padding: 10px 0 4px; font-size: 13px; color: #00875a; font-weight: 600; display: none; }
-  </style>
+<meta charset="utf-8">
+<title>Bild-Downloader</title>
+<script src="./config.js"></script>
+<script src="https://p.trellocdn.com/power-up.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f4f5f7;color:#172b4d;font-size:14px;}
+.wrap{padding:16px;}
+.card{background:#fff;border:1px solid #dfe1e6;border-radius:6px;padding:12px 14px;margin-bottom:12px;}
+.card-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #f4f5f7;}
+.card-row:last-child{border-bottom:none;}
+.card-label{color:#5e6c84;font-size:13px;}
+.card-value{font-weight:700;font-size:13px;}
+.btn{display:block;width:100%;padding:10px;border:none;border-radius:4px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;transition:background 0.15s;}
+.btn-primary{background:#0052cc;color:#fff;}
+.btn-primary:hover:not(:disabled){background:#0065ff;}
+.btn-primary:disabled{background:#a5adba;cursor:not-allowed;}
+.progress-wrap{margin-top:14px;display:none;}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;color:#5e6c84;margin-bottom:5px;}
+.bar-track{width:100%;height:8px;background:#ebecf0;border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;background:#0052cc;width:0%;transition:width 0.25s ease;}
+.status-line{font-size:12px;color:#5e6c84;text-align:center;margin-top:6px;}
+.batch-line{font-size:11px;color:#8993a4;text-align:center;margin-top:3px;}
+.loading-wrap{text-align:center;padding:28px 0;color:#5e6c84;}
+.spinner{display:inline-block;width:22px;height:22px;border:3px solid #ebecf0;border-top-color:#0052cc;border-radius:50%;animation:spin 0.75s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{margin-top:8px;font-size:13px;}
+.err-box{background:#ffebe6;border:1px solid #ff7452;border-radius:4px;color:#de350b;font-size:13px;padding:10px 12px;margin-top:10px;display:none;}
+.hint{font-size:12px;color:#5e6c84;line-height:1.5;margin-bottom:12px;}
+.done-msg{text-align:center;padding:10px 0 4px;font-size:13px;color:#00875a;font-weight:600;display:none;}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -43,14 +41,10 @@
     <div class="spinner"></div>
     <div class="loading-text" id="loading-msg">Verbinde mit Trello…</div>
   </div>
-  <div id="sect-auth" style="display:none">
-    <p class="hint">Das Power-Up benötigt einmalig Lesezugriff auf deine Boards, um Anhänge auflisten und herunterladen zu können.</p>
-    <button class="btn btn-primary" id="btn-auth">🔐 Trello-Zugriff erlauben</button>
-  </div>
   <div id="sect-main" style="display:none">
     <div class="card">
       <div class="card-row"><span class="card-label">Bilder gefunden</span><span class="card-value" id="img-count">–</span></div>
-      <div class="card-row"><span class="card-label">Gesamtgröße (geschätzt)</span><span class="card-value" id="total-size">–</span></div>
+      <div class="card-row"><span class="card-label">Gesamtgröße</span><span class="card-value" id="total-size">–</span></div>
       <div class="card-row"><span class="card-label">ZIP-Pakete (á <span id="lbl-batch-mb">800</span> MB)</span><span class="card-value" id="batch-count">–</span></div>
     </div>
     <button class="btn btn-primary" id="btn-download">⬇️ Alle Bilder herunterladen</button>
@@ -64,31 +58,34 @@
     <div class="err-box" id="err-box"></div>
   </div>
 </div>
-
 <script>
 /* global TrelloPowerUp, JSZip, saveAs, TRELLO_POWERUP_API_KEY, BATCH_MAX_MB */
+var LS_KEY = 'trello_bild_downloader_token';
 var IMAGE_EXTS = ['.jpg','.jpeg','.png','.gif','.webp','.bmp','.svg','.tiff','.heic'];
+var t = TrelloPowerUp.iframe({appKey:TRELLO_POWERUP_API_KEY,appName:'Trello Bild-Downloader'});
+
 function show(id){document.getElementById(id).style.display='';}
 function hide(id){document.getElementById(id).style.display='none';}
-function text(id,val){document.getElementById(id).textContent=val;}
+function txt(id,val){document.getElementById(id).textContent=val;}
 function setProgress(pct,label,status,batchLine){
   pct=Math.min(100,Math.max(0,pct));
   document.getElementById('bar-fill').style.width=pct+'%';
   document.getElementById('prog-pct').textContent=Math.round(pct)+' %';
-  if(label!==undefined)text('prog-label',label);
-  if(status!==undefined)text('status-line',status);
-  if(batchLine!==undefined)text('batch-line',batchLine);
+  if(label!==undefined)txt('prog-label',label);
+  if(status!==undefined)txt('status-line',status);
+  if(batchLine!==undefined)txt('batch-line',batchLine);
 }
 function showError(msg){var b=document.getElementById('err-box');b.textContent='⚠️ '+msg;b.style.display='block';}
 function formatBytes(b){if(!b||b<=0)return'Unbekannt';if(b<1024)return b+' B';if(b<1048576)return(b/1024).toFixed(1)+' KB';if(b<1073741824)return(b/1048576).toFixed(1)+' MB';return(b/1073741824).toFixed(2)+' GB';}
-function safeName(n){return(n||'unbekannt').replace(/[\\\/:*?"<>|]/g,'_').replace(/\s+/g,' ').trim().substring(0,80);}
+function safeName(n){return(n||'unbekannt').replace(/[\\/:*?"<>|]/g,'_').replace(/\s+/g,' ').trim().substring(0,80);}
 function isImage(f){var l=(f||'').toLowerCase();return IMAGE_EXTS.some(function(e){return l.endsWith(e);});}
 function splitBatches(images){var max=(BATCH_MAX_MB||800)*1024*1024,batches=[],cur=[],sz=0;images.forEach(function(img){var s=img.bytes||0;if(cur.length>0&&sz+s>max){batches.push(cur);cur=[];sz=0;}cur.push(img);sz+=s;});if(cur.length>0)batches.push(cur);return batches;}
 function dedup(path,seen){if(!seen[path]){seen[path]=1;return path;}var d=path.lastIndexOf('.');var base=d>-1?path.substring(0,d):path;var ext=d>-1?path.substring(d):'';var n=seen[path]++;return base+'_'+n+ext;}
-var t=TrelloPowerUp.iframe({appKey:TRELLO_POWERUP_API_KEY,appName:'Trello Bild-Downloader'});
+
 var allImages=[];
+
 async function fetchImages(token){
-  text('loading-msg','Lade Board-Daten…');
+  txt('loading-msg','Lade Board-Daten…');
   var board=await t.board('id','name');
   var key=TRELLO_POWERUP_API_KEY,base='https://api.trello.com/1',auth='?key='+key+'&token='+token;
   var listMap={};
@@ -105,6 +102,7 @@ async function fetchImages(token){
   });
   return images;
 }
+
 async function downloadBatch(images,batchIdx,totalBatches,token){
   var zip=new JSZip(),seen={},key=TRELLO_POWERUP_API_KEY;
   for(var i=0;i<images.length;i++){
@@ -112,7 +110,7 @@ async function downloadBatch(images,batchIdx,totalBatches,token){
     setProgress(pct,'Paket '+info+' – '+img.name,(i+1)+' von '+images.length+' Dateien',totalBatches>1?'Paket '+(batchIdx+1)+' von '+totalBatches:'');
     var path=safeName(img.listName)+'/'+safeName(img.cardName)+'/'+safeName(img.name);
     path=dedup(path,seen);
-    try{var r=await fetch(img.url+(img.url.includes('?')?'&':'?')+'key='+key+'&token='+token);if(!r.ok)throw new Error('HTTP '+r.status);zip.file(path,await r.blob());}catch(e){console.warn('[Bild-Downloader] Übersprungen – '+img.name+': '+e.message);}
+    try{var r=await fetch(img.url+(img.url.includes('?')?'&':'?')+'key='+key+'&token='+token);if(!r.ok)throw new Error('HTTP '+r.status);zip.file(path,await r.blob());}catch(e){console.warn('[Bild-Downloader] Skipped: '+img.name+': '+e.message);}
   }
   setProgress(92,'Paket '+(batchIdx+1)+' – Erstelle ZIP…','Bitte warten…');
   var zipBlob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:1}},function(m){setProgress(92+m.percent*0.07);});
@@ -120,50 +118,53 @@ async function downloadBatch(images,batchIdx,totalBatches,token){
   saveAs(zipBlob,zipName);
   setProgress(100);
 }
+
 async function loadImages(){
-  text('loading-msg','Lade Board-Daten…');
-  show('sect-loading');hide('sect-main');hide('sect-auth');
-  var token=localStorage.getItem('trello_bild_downloader_token')||await t.getRestApi().getToken();
+  txt('loading-msg','Lade Board-Daten…');
+  show('sect-loading');hide('sect-main');
+  var token=localStorage.getItem(LS_KEY);
   allImages=await fetchImages(token);
   var totalBytes=allImages.reduce(function(s,i){return s+(i.bytes||0);},0);
   var batches=splitBatches(allImages);
-  text('lbl-batch-mb',BATCH_MAX_MB||800);
-  text('img-count',allImages.length||'Keine');
-  text('total-size',formatBytes(totalBytes));
-  text('batch-count',batches.length);
+  txt('lbl-batch-mb',BATCH_MAX_MB||800);
+  txt('img-count',allImages.length||'Keine');
+  txt('total-size',formatBytes(totalBytes));
+  txt('batch-count',batches.length);
   hide('sect-loading');show('sect-main');
   if(allImages.length===0){var btn=document.getElementById('btn-download');btn.disabled=true;btn.textContent='Keine Bilder gefunden';}
 }
+
 async function startDownload(){
   var btn=document.getElementById('btn-download');
-  btn.disabled=true;hide('err-box');hide('done-msg');
+  btn.disabled=true;
+  document.getElementById('err-box').style.display='none';
+  document.getElementById('done-msg').style.display='none';
   document.getElementById('progress-wrap').style.display='block';
-  var token=localStorage.getItem('trello_bild_downloader_token')||await t.getRestApi().getToken();
+  var token=localStorage.getItem(LS_KEY);
   var batches=splitBatches(allImages);
   try{
     for(var i=0;i<batches.length;i++){
       await downloadBatch(batches[i],i,batches.length,token);
-      if(i<batches.length-1){setProgress(0,'Kurze Pause – nächstes Paket startet gleich…','','');await new Promise(function(r){setTimeout(r,2500);});}
+      if(i<batches.length-1){setProgress(0,'Kurze Pause…','','');await new Promise(function(r){setTimeout(r,2500);});}
     }
-    text('status-line',allImages.length+' Bilder in '+batches.length+' Paket(en) heruntergeladen.');
-    text('batch-line','');show('done-msg');
+    txt('status-line',allImages.length+' Bilder in '+batches.length+' Paket(en) heruntergeladen.');
+    txt('batch-line','');
+    show('done-msg');
   }catch(e){showError(e.message);btn.disabled=false;}
 }
+
 async function init(){
   try{
-    var storedToken=localStorage.getItem('trello_bild_downloader_token');var authorized=storedToken?true:await t.getRestApi().isAuthorized();
-    if(!authorized){
-      hide('sect-loading');show('sect-auth');
-      document.getElementById('btn-auth').addEventListener('click',async function(){
-        try{await t.getRestApi().authorize({scope:{read:true,write:false,account:false},expiration:'never'});show('sect-loading');hide('sect-auth');await loadImages();}
-        catch(e){showError('Autorisierung fehlgeschlagen: '+e.message);}
-      });
+    var token=localStorage.getItem(LS_KEY);
+    if(!token){
+      txt('loading-msg','Kein Token gefunden. Bitte einmalig autorisieren unter: trello.com/1/authorize');
       return;
     }
     await loadImages();
     document.getElementById('btn-download').addEventListener('click',startDownload);
-  }catch(e){text('loading-msg','Fehler: '+e.message);}
+  }catch(e){txt('loading-msg','Fehler: '+e.message);}
 }
+
 init();
 </script>
 </body>
