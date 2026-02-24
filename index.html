@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Trello Bild-Downloader – Connector</title>
+</head>
+<body>
+
+<script src="./config.js"></script>
+<script src="https://p.trellocdn.com/power-up.min.js"></script>
+
+<script>
+/* global TrelloPowerUp, TRELLO_POWERUP_API_KEY */
+
+TrelloPowerUp.initialize(
+  {
+    /* ── Board-Button oben im Board-Header ── */
+    'board-buttons': function (t) {
+      return [
+        {
+          icon: {
+            dark:  'https://cdn.jsdelivr.net/npm/lucide-static@0.263.1/icons/image-down.svg',
+            light: 'https://cdn.jsdelivr.net/npm/lucide-static@0.263.1/icons/image-down.svg'
+          },
+          text: 'Bilder herunterladen',
+          callback: function (t) {
+            return t.popup({
+              title:  'Bild-Downloader',
+              url:    './popup.html',
+              height: 480
+            });
+          }
+        }
+      ];
+    }
+  },
+  {
+    appKey:  TRELLO_POWERUP_API_KEY,
+    appName: 'Trello Bild-Downloader'
+  }
+);
+</script>
+
+</body>
+</html>
