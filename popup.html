@@ -85,7 +85,7 @@ function safeName(n){return(n||'unbekannt').replace(/[\\\/:*?"<>|]/g,'_').replac
 function isImage(f){var l=(f||'').toLowerCase();return IMAGE_EXTS.some(function(e){return l.endsWith(e);});}
 function splitBatches(images){var max=(BATCH_MAX_MB||800)*1024*1024,batches=[],cur=[],sz=0;images.forEach(function(img){var s=img.bytes||0;if(cur.length>0&&sz+s>max){batches.push(cur);cur=[];sz=0;}cur.push(img);sz+=s;});if(cur.length>0)batches.push(cur);return batches;}
 function dedup(path,seen){if(!seen[path]){seen[path]=1;return path;}var d=path.lastIndexOf('.');var base=d>-1?path.substring(0,d):path;var ext=d>-1?path.substring(d):'';var n=seen[path]++;return base+'_'+n+ext;}
-var t=TrelloPowerUp.iframe();
+var t=TrelloPowerUp.iframe({appKey:TRELLO_POWERUP_API_KEY,appName:'Trello Bild-Downloader'});
 var allImages=[];
 async function fetchImages(token){
   text('loading-msg','Lade Board-Daten…');
