@@ -123,7 +123,7 @@ async function downloadBatch(images,batchIdx,totalBatches,token){
 async function loadImages(){
   text('loading-msg','Lade Board-Daten…');
   show('sect-loading');hide('sect-main');hide('sect-auth');
-  var token=await t.getRestApi().getToken();
+  var token=localStorage.getItem('trello_bild_downloader_token')||await t.getRestApi().getToken();
   allImages=await fetchImages(token);
   var totalBytes=allImages.reduce(function(s,i){return s+(i.bytes||0);},0);
   var batches=splitBatches(allImages);
@@ -138,7 +138,7 @@ async function startDownload(){
   var btn=document.getElementById('btn-download');
   btn.disabled=true;hide('err-box');hide('done-msg');
   document.getElementById('progress-wrap').style.display='block';
-  var token=await t.getRestApi().getToken();
+  var token=localStorage.getItem('trello_bild_downloader_token')||await t.getRestApi().getToken();
   var batches=splitBatches(allImages);
   try{
     for(var i=0;i<batches.length;i++){
@@ -151,7 +151,7 @@ async function startDownload(){
 }
 async function init(){
   try{
-    var authorized=await t.getRestApi().isAuthorized();
+    var storedToken=localStorage.getItem('trello_bild_downloader_token');var authorized=storedToken?true:await t.getRestApi().isAuthorized();
     if(!authorized){
       hide('sect-loading');show('sect-auth');
       document.getElementById('btn-auth').addEventListener('click',async function(){
